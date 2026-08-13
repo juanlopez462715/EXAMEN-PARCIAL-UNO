@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none"><defs>
+<linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262d3a"/><stop offset="1" stop-color="#171c25"/></linearGradient>
+<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aa5b4"/><stop offset=".45" stop-color="#5a6472"/><stop offset="1" stop-color="#9aa5b4"/></linearGradient>
+<linearGradient id="gAccent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b7dff" stop-opacity="0"/><stop offset=".5" stop-color="#8b7dff"/><stop offset="1" stop-color="#8b7dff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4a94a"/><stop offset="1" stop-color="#a5822f"/></linearGradient>
+<linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14263e"/><stop offset="1" stop-color="#080d14"/></linearGradient>
+<linearGradient id="gRgb" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#ff5f6d"/><stop offset="0.17" stop-color="#ffae4b"/><stop offset="0.33" stop-color="#ffe66d"/><stop offset="0.50" stop-color="#5ef2a3"/><stop offset="0.67" stop-color="#4ad9ff"/><stop offset="0.83" stop-color="#7c8bff"/><stop offset="1.00" stop-color="#c86bff"/></linearGradient>
+<radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8b7dff" stop-opacity=".26"/><stop offset="1" stop-color="#8b7dff" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="200" cy="152" rx="188" ry="132" fill="url(#gGlow)"/><rect x="104" y="74" width="192" height="192" rx="8" fill="#171c25" stroke="#39414f" stroke-width="2"/>
+<rect x="104" y="150" width="7" height="16" rx="2" fill="#262d3a"/>
+<rect x="289" y="150" width="7" height="16" rx="2" fill="#262d3a"/>
+<rect x="120" y="90" width="160" height="160" rx="5" fill="url(#gMetal)" stroke="#5a6472" stroke-width="1.5"/>
+<rect x="136" y="106" width="128" height="128" rx="3" fill="#5a6472" opacity=".3"/>
+<rect x="136" y="140" width="128" height="1.5" fill="#9aa5b4" opacity=".45"/>
+<rect x="136" y="198" width="128" height="1.5" fill="#9aa5b4" opacity=".45"/>
+<rect x="150" y="120" width="42" height="8" rx="4" fill="#5a6472" opacity=".55"/>
+<path d="M112 258 h16 l-16 -16 z" fill="url(#gGold)"/>
+<rect x="120" y="90" width="160" height="4" fill="#ffffff" opacity=".12"/></svg>

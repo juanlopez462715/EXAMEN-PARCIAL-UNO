@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/* Design tokens de ByteMarket (Tailwind v4)                           */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Superficies */
+  --color-ink-950: #06070a;
+  --color-ink-900: #0a0c11;
+  --color-ink-850: #0e1117;
+  --color-ink-800: #12161e;
+  --color-ink-700: #191e28;
+  --color-ink-600: #232936;
+  --color-ink-500: #2f3646;
+
+  /* Texto */
+  --color-mist-50: #f2f5fa;
+  --color-mist-200: #ccd3e0;
+  --color-mist-400: #96a0b3;
+  --color-mist-600: #6b7488;
+
+  /* Marca */
+  --color-brand-300: #7ceaff;
+  --color-brand-400: #3ee0ff;
+  --color-brand-500: #16c8ec;
+  --color-brand-600: #0da3c4;
+  --color-grape-400: #a99cff;
+  --color-grape-500: #8b7dff;
+
+  /* Acentos semánticos */
+  --color-lime-accent: #4ade9b;
+  --color-amber-accent: #f5b74e;
+  --color-rose-accent: #ff7a9c;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink-950);
+  color: var(--color-mist-50);
+  background-image:
+    radial-gradient(60rem 40rem at 78% -12%, rgb(62 224 255 / 0.1), transparent 60%),
+    radial-gradient(48rem 34rem at 6% 4%, rgb(139 125 255 / 0.09), transparent 62%);
+  background-attachment: fixed;
+  /* Evita cualquier desbordamiento horizontal en pantallas pequeñas. */
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgb(62 224 255 / 0.28);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Scrollbar discreta y acorde al tema oscuro */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-ink-600);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilidades propias                                                  */
+/* ------------------------------------------------------------------ */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Range input (slider de precio) estilizado en ambos motores */
+.price-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-ink-600);
+  outline-offset: 6px;
+}
+.price-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-brand-400);
+  border: 3px solid var(--color-ink-900);
+  box-shadow: 0 0 0 1px var(--color-brand-500);
+  cursor: pointer;
+}
+.price-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-brand-400);
+  border: 3px solid var(--color-ink-900);
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* Animaciones                                                         */
+/* ------------------------------------------------------------------ */
+@keyframes bm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bm-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bm-pop {
+  0% {
+    transform: scale(0.75);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: bm-fade-up 0.4s ease-out both;
+}
+.animate-toast-in {
+  animation: bm-toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-pop {
+  animation: bm-pop 0.32s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
